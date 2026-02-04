@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#FFB6C1">
+    <meta name="description" content="Una página especial para mi Bubu">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Para mi Bubu 💕</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="floating-hearts"></div>
+    <div class="sparkles"></div>
+
+    <div class="container">
+        <header class="hero">
+            <h1 class="title">Para mi Bubu</h1>
+            <p class="subtitle">por que sos mi bubita preciosa y no me gusta verte nunca mal amorcito</p>
+        </header>
+
+        <nav class="game-selector">
+            <button class="nav-btn active" data-game="home">
+                <span class="icon">🏠</span>
+                <span>Inicio</span>
+            </button>
+            <button class="nav-btn" data-game="gifts">
+                <span class="icon">🎁</span>
+                <span>Regalitos</span>
+            </button>
+            <button class="nav-btn" data-game="memory">
+                <span class="icon">💝</span>
+                <span>Memoria</span>
+            </button>
+            <button class="nav-btn" data-game="reasons">
+                <span class="icon">✨</span>
+                <span>Razones</span>
+            </button>
+        </nav>
+
+        <!-- Home Section -->
+        <section id="home" class="game-section active">
+            <div class="welcome-card">
+                <div class="message-box">
+                    <h2>Hola mi amor</h2>
+                    <p>Hice esta pagina para levantarte un poco el animo mi amorcito preciiosa</p>
+                    <p>Eres hermosa, inteligente, fuerte y única. No importa cómo te sientas hoy, para mí siempre serás perfecta.</p>
+                    <div class="love-meter">
+                        <div class="meter-label">Mi amor por ti:</div>
+                        <div class="meter-bar">
+                            <div class="meter-fill"></div>
+                        </div>
+                        <div class="meter-value">∞ Infinito</div>
+                    </div>
+                </div>
+                <div class="daily-message special-message">
+                    <div class="heart-icon">💕</div>
+                    <p class="sage-message">Sos mi sage por que tus muros siempre me protegen, pero mis humos te cuidan, te amo</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gifts Section -->
+        <section id="gifts" class="game-section">
+            <div class="section-header">
+                <h2>Abre los regalitos</h2>
+                <p>Click en cada regalo para descubrir algo especial</p>
+            </div>
+            <div class="gifts-grid"></div>
+        </section>
+
+        <!-- Memory Game Section -->
+        <section id="memory" class="game-section">
+            <div class="section-header">
+                <h2>Juego de Memoria</h2>
+                <p>Encuentra todas las parejas mi bubita</p>
+                <div class="game-stats">
+                    <span>Movimientos: <strong id="moves">0</strong></span>
+                    <button id="reset-memory" class="btn-secondary">Reiniciar</button>
+                </div>
+            </div>
+            <div class="memory-grid"></div>
+            <div id="victory-message" class="victory-message hidden">
+                <h3>¡Lo lograste!</h3>
+                <p>Eres increíble, mi amor 💕</p>
+            </div>
+        </section>
+
+        <!-- Reasons Section -->
+        <section id="reasons" class="game-section">
+            <div class="section-header">
+                <h2>Razones por las que sos especial</h2>
+                <p>Porque te amo mi bubita hermosa</p>
+            </div>
+            <div class="reasons-container"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

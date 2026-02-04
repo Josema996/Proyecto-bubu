@@ -1,0 +1,1116 @@
+/* Variables de color - Tema Rosa Pastel Minimalista */
+:root {
+    --primary-pink: #FFB6C1;
+    --soft-pink: #FFC9D6;
+    --light-pink: #FFE4E9;
+    --blush: #FFD6E0;
+    --cream: #FFF5F7;
+    --rose-gold: #E8B4BC;
+    --text-dark: #5A5A5A;
+    --text-light: #8B8B8B;
+    --white: #FFFFFF;
+    --shadow: rgba(255, 182, 193, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: rgba(255, 182, 193, 0.3);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--light-pink) 100%);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    touch-action: pan-y;
+}
+
+/* Corazones flotantes de fondo */
+.floating-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-hearts::before,
+.floating-hearts::after {
+    content: '💗';
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.1;
+    animation: float 15s infinite;
+}
+
+.floating-hearts::before {
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.floating-hearts::after {
+    left: 80%;
+    animation-delay: 7s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.1;
+    }
+    90% {
+        opacity: 0.1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Estrellas parpadeantes */
+.sparkles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.sparkles::before,
+.sparkles::after {
+    content: '✨';
+    position: absolute;
+    font-size: 15px;
+    opacity: 0;
+    animation: sparkle 3s infinite;
+}
+
+.sparkles::before {
+    top: 20%;
+    left: 30%;
+    animation-delay: 1s;
+}
+
+.sparkles::after {
+    top: 60%;
+    right: 25%;
+    animation-delay: 2.5s;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.5) rotate(180deg);
+    }
+}
+
+/* Container principal */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header Hero */
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+    margin-bottom: 30px;
+    animation: fadeInDown 1s ease;
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--primary-pink);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px var(--shadow);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    font-weight: 300;
+}
+
+/* Navegación */
+.game-selector {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background: var(--white);
+    border: 2px solid var(--soft-pink);
+    padding: 15px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow);
+    min-width: 100px;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.nav-btn .icon {
+    font-size: 1.5rem;
+}
+
+.nav-btn span:last-child {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.nav-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--shadow);
+    background: var(--light-pink);
+    border-color: var(--primary-pink);
+}
+
+.nav-btn:active {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 10px var(--shadow);
+}
+
+.nav-btn.active {
+    background: var(--primary-pink);
+    border-color: var(--primary-pink);
+    color: var(--white);
+}
+
+.nav-btn.active span:last-child {
+    color: var(--white);
+}
+
+/* Secciones de juegos */
+.game-section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.game-section.active {
+    display: block;
+}
+
+/* Welcome Card */
+.welcome-card {
+    display: grid;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.message-box,
+.daily-message {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 10px 40px var(--shadow);
+    border: 1px solid var(--blush);
+}
+
+.message-box h2,
+.daily-message h3 {
+    color: var(--primary-pink);
+    margin-bottom: 20px;
+    font-weight: 400;
+    font-size: 2rem;
+}
+
+.message-box p,
+.daily-message p {
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+.daily-text {
+    font-style: italic;
+    color: var(--text-light);
+    padding: 20px;
+    background: var(--light-pink);
+    border-radius: 15px;
+    border-left: 4px solid var(--primary-pink);
+}
+
+/* Love Meter */
+.love-meter {
+    margin-top: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, var(--light-pink), var(--blush));
+    border-radius: 15px;
+}
+
+.meter-label {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.meter-bar {
+    height: 30px;
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-pink), var(--rose-gold));
+    width: 0%;
+    animation: fillMeter 2s ease forwards, pulseMeter 2s ease-in-out infinite 2s;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(255, 182, 193, 0.5);
+}
+
+.meter-value {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: 600;
+    color: var(--primary-pink);
+    font-size: 1.2rem;
+    animation: textGlow 2s ease-in-out infinite alternate;
+    text-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+}
+
+@keyframes textGlow {
+    from {
+        text-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+    }
+    to {
+        text-shadow: 0 0 20px rgba(255, 182, 193, 0.8), 0 0 30px rgba(255, 182, 193, 0.4);
+    }
+}
+
+@keyframes fillMeter {
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes pulseMeter {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(255, 182, 193, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 182, 193, 0.8), 0 0 35px rgba(255, 182, 193, 0.4);
+    }
+}
+
+/* Section Header */
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    color: var(--primary-pink);
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 300;
+}
+
+.section-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.game-stats {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-stats span {
+    color: var(--text-dark);
+}
+
+.game-stats strong {
+    color: var(--primary-pink);
+}
+
+/* Gifts Grid */
+.gifts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.gift-box {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 20px var(--shadow);
+    border: 2px solid var(--soft-pink);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.gift-box:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 40px var(--shadow);
+}
+
+.gift-box:active {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.gift-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.gift-box:hover .gift-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.gift-message {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.gift-box.opened {
+    background: linear-gradient(135deg, var(--light-pink), var(--blush));
+    border-color: var(--primary-pink);
+}
+
+.gift-box.opened .gift-message {
+    opacity: 1;
+    max-height: 500px;
+    margin-top: 15px;
+}
+
+.gift-box.opened .gift-icon {
+    transform: scale(0.8);
+}
+
+/* Memory Game Grid */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    background: var(--white);
+    border-radius: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    border: 3px solid var(--soft-pink);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow);
+    position: relative;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.memory-card:hover {
+    transform: scale(1.05);
+}
+
+.memory-card:active {
+    transform: scale(0.98);
+}
+
+.memory-card .card-front,
+.memory-card .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    transition: transform 0.6s ease;
+}
+
+.memory-card .card-front {
+    background: var(--primary-pink);
+    transform: rotateY(0deg);
+}
+
+.memory-card .card-back {
+    background: var(--white);
+    transform: rotateY(180deg);
+}
+
+.memory-card.flipped .card-front {
+    transform: rotateY(180deg);
+}
+
+.memory-card.flipped .card-back {
+    transform: rotateY(0deg);
+}
+
+.memory-card.matched {
+    background: var(--light-pink);
+    border-color: var(--rose-gold);
+    animation: pulse 0.5s ease;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Reasons Container */
+.reasons-container {
+    display: grid;
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.reason-item {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    border: 2px solid var(--soft-pink);
+    box-shadow: 0 5px 20px var(--shadow);
+    opacity: 0;
+    transform: translateX(-50px);
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.reason-item.revealed {
+    opacity: 1;
+    transform: translateX(0);
+    animation: slideIn 0.5s ease;
+}
+
+.reason-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px var(--shadow);
+    background: var(--light-pink);
+}
+
+.reason-number {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: var(--primary-pink);
+    color: var(--white);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    font-weight: bold;
+    margin-right: 15px;
+}
+
+.reason-text {
+    display: inline;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* Botones */
+.btn-secondary {
+    background: var(--white);
+    border: 2px solid var(--primary-pink);
+    color: var(--primary-pink);
+    padding: 10px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.btn-secondary:hover {
+    background: var(--primary-pink);
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+.btn-secondary:active {
+    transform: scale(0.98);
+}
+
+/* Victory Message */
+.victory-message {
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, var(--primary-pink), var(--rose-gold));
+    border-radius: 20px;
+    margin-top: 30px;
+    color: var(--white);
+    box-shadow: 0 10px 40px var(--shadow);
+}
+
+.victory-message.hidden {
+    display: none;
+}
+
+.victory-message h3 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* Mensaje especial del Sage */
+.special-message {
+    background: linear-gradient(135deg, var(--light-pink), var(--blush));
+    border: 2px solid var(--primary-pink);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.special-message::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent
+    );
+    animation: shimmer 3s infinite;
+}
+
+.heart-icon {
+    font-size: 3rem;
+    animation: heartBeat 1.5s infinite;
+    display: inline-block;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px rgba(255, 182, 193, 0.5));
+}
+
+.sage-message {
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 1s ease;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 15px;
+}
+
+/* Agregar animación de brillo al título */
+.title {
+    animation: fadeInDown 1s ease, glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    10%, 30% {
+        transform: scale(1.1);
+    }
+    20%, 40% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+    100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 2px 2px 4px var(--shadow), 0 0 10px var(--primary-pink);
+    }
+    to {
+        text-shadow: 2px 2px 4px var(--shadow), 0 0 20px var(--primary-pink), 0 0 30px var(--soft-pink);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Responsive - Optimizado para móviles */
+
+/* Tablets y móviles grandes (max 768px) */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 30px 15px;
+        margin-bottom: 20px;
+    }
+
+    .title {
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+        padding: 0 10px;
+        line-height: 1.6;
+    }
+
+    /* Navegación más compacta */
+    .game-selector {
+        gap: 8px;
+        padding: 0 5px;
+    }
+
+    .nav-btn {
+        padding: 12px 15px;
+        min-width: 75px;
+        font-size: 0.85rem;
+    }
+
+    .nav-btn .icon {
+        font-size: 1.3rem;
+    }
+
+    /* Mensajes principales */
+    .welcome-card {
+        gap: 20px;
+    }
+
+    .message-box,
+    .daily-message {
+        padding: 25px 20px;
+    }
+
+    .message-box h2,
+    .daily-message h3 {
+        font-size: 1.6rem;
+    }
+
+    .message-box p {
+        font-size: 1rem;
+    }
+
+    /* Love Meter */
+    .love-meter {
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    .meter-label {
+        font-size: 0.95rem;
+    }
+
+    .meter-value {
+        font-size: 1.1rem;
+    }
+
+    /* Mensaje del Sage */
+    .heart-icon {
+        font-size: 2.5rem;
+    }
+
+    .sage-message {
+        font-size: 1.1rem;
+        padding: 15px;
+    }
+
+    /* Headers de secciones */
+    .section-header h2 {
+        font-size: 2rem;
+    }
+
+    .section-header p {
+        font-size: 1rem;
+    }
+
+    /* Juego de regalitos */
+    .gifts-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .gift-box {
+        padding: 25px 20px;
+    }
+
+    .gift-icon {
+        font-size: 3rem;
+    }
+
+    /* Juego de memoria */
+    .memory-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        padding: 10px;
+        max-width: 100%;
+    }
+
+    .memory-card {
+        font-size: 2.5rem;
+    }
+
+    .game-stats {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    /* Razones */
+    .reasons-container {
+        padding: 10px;
+    }
+
+    .reason-item {
+        padding: 20px;
+    }
+
+    .reason-number {
+        width: 35px;
+        height: 35px;
+        line-height: 35px;
+        font-size: 0.9rem;
+    }
+
+    .reason-text {
+        font-size: 1rem;
+    }
+
+    /* Victoria */
+    .victory-message {
+        padding: 25px 20px;
+    }
+
+    .victory-message h3 {
+        font-size: 1.7rem;
+    }
+}
+
+/* Móviles (max 480px) */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    .hero {
+        padding: 20px 10px;
+        margin-bottom: 15px;
+    }
+
+    .title {
+        font-size: 2rem;
+        letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+        padding: 0 5px;
+    }
+
+    /* Navegación aún más compacta */
+    .game-selector {
+        gap: 5px;
+    }
+
+    .nav-btn {
+        padding: 10px 12px;
+        min-width: 70px;
+        font-size: 0.75rem;
+    }
+
+    .nav-btn .icon {
+        font-size: 1.2rem;
+    }
+
+    .nav-btn span:last-child {
+        font-size: 0.75rem;
+    }
+
+    /* Mensajes */
+    .message-box,
+    .daily-message {
+        padding: 20px 15px;
+        border-radius: 20px;
+    }
+
+    .message-box h2 {
+        font-size: 1.4rem;
+        margin-bottom: 15px;
+    }
+
+    .message-box p {
+        font-size: 0.95rem;
+        margin-bottom: 12px;
+    }
+
+    /* Love Meter */
+    .love-meter {
+        padding: 15px;
+        margin-top: 15px;
+    }
+
+    .meter-bar {
+        height: 25px;
+    }
+
+    .meter-value {
+        font-size: 1rem;
+        margin-top: 8px;
+    }
+
+    /* Mensaje del Sage */
+    .heart-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+
+    .sage-message {
+        font-size: 1rem;
+        padding: 12px;
+        line-height: 1.6;
+    }
+
+    /* Headers */
+    .section-header {
+        margin-bottom: 25px;
+    }
+
+    .section-header h2 {
+        font-size: 1.7rem;
+    }
+
+    .section-header p {
+        font-size: 0.9rem;
+    }
+
+    /* Regalitos */
+    .gifts-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 5px;
+    }
+
+    .gift-box {
+        padding: 25px 20px;
+    }
+
+    .gift-icon {
+        font-size: 2.5rem;
+    }
+
+    .gift-message {
+        font-size: 0.95rem;
+    }
+
+    /* Memoria - Grid 2x4 para móvil */
+    .memory-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        padding: 5px;
+    }
+
+    .memory-card {
+        font-size: 2rem;
+    }
+
+    .game-stats {
+        font-size: 0.9rem;
+    }
+
+    .btn-secondary {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+
+    /* Razones */
+    .reasons-container {
+        gap: 15px;
+        padding: 5px;
+    }
+
+    .reason-item {
+        padding: 15px;
+    }
+
+    .reason-number {
+        width: 30px;
+        height: 30px;
+        line-height: 30px;
+        font-size: 0.85rem;
+        margin-right: 12px;
+    }
+
+    .reason-text {
+        font-size: 0.95rem;
+    }
+
+    /* Victoria */
+    .victory-message {
+        padding: 20px 15px;
+        margin-top: 20px;
+    }
+
+    .victory-message h3 {
+        font-size: 1.5rem;
+    }
+
+    .victory-message p {
+        font-size: 0.95rem;
+    }
+}
+
+/* Móviles muy pequeños (max 360px) */
+@media (max-width: 360px) {
+    .title {
+        font-size: 1.7rem;
+    }
+
+    .subtitle {
+        font-size: 0.85rem;
+    }
+
+    .nav-btn {
+        padding: 8px 10px;
+        min-width: 65px;
+    }
+
+    .nav-btn .icon {
+        font-size: 1.1rem;
+    }
+
+    .nav-btn span:last-child {
+        font-size: 0.7rem;
+    }
+
+    .message-box h2 {
+        font-size: 1.2rem;
+    }
+
+    .message-box p,
+    .sage-message {
+        font-size: 0.9rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .memory-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+    }
+
+    .memory-card {
+        font-size: 1.5rem;
+    }
+
+    .gift-icon {
+        font-size: 2rem;
+    }
+}
